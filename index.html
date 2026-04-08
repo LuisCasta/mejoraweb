@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#c8102e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Simulador de Crédito Mejoravit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="page-header">
+      <div class="header-left">
+        <div class="logo-mejoravit">
+          <span class="logo-mejora">Mejora</span><span class="logo-vit">vit</span>
+        </div>
+      </div>
+      <div class="header-center">
+        <h1 class="titulo-principal">SIMULADOR DE CRÉDITO</h1>
+      </div>
+      <div class="header-right">
+        <div class="logo-infonavit">
+          <div class="infonavit-icon">
+            <svg viewBox="0 0 60 60" width="56" height="56">
+              <rect width="60" height="60" rx="4" fill="#c8102e"/>
+              <path d="M30 8 L18 28 L30 22 L42 28 Z" fill="white" opacity="0.9"/>
+              <path d="M18 28 L18 48 L30 42 L30 22 Z" fill="white" opacity="0.7"/>
+              <path d="M42 28 L42 48 L30 42 L30 22 Z" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+          <span class="infonavit-text">INFONAVIT</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- DESCRIPCIÓN -->
+    <div class="descripcion">
+      <span class="descripcion-icono">&#9432;</span>
+      <p>
+        La presente cotización refleja las condiciones financieras <strong>estimadas</strong> con base en la
+        precalificación del derechohabiente. Los montos e importes indicados son de carácter referencial;
+        las condiciones definitivas del crédito estarán sujetas a la evaluación integral del perfil crediticio
+        y podrán variar sin previo aviso.
+      </p>
+    </div>
+
+    <!-- DATOS PERSONALES -->
+    <section class="seccion">
+      <h2 class="seccion-titulo">DATOS PERSONALES</h2>
+      <div class="datos-grid">
+
+        <div class="dato-row">
+          <label class="dato-label">Nombre del Derechohabiente</label>
+          <input type="text" id="nombre" class="dato-input" placeholder="Nombre completo" />
+        </div>
+
+        <div class="dato-row">
+          <label class="dato-label">Número de seguro social</label>
+          <input type="text" id="nss" class="dato-input dato-nss" placeholder="00000000000" maxlength="11" />
+        </div>
+
+        <div class="dato-row">
+          <label class="dato-label">RFC</label>
+          <input type="text" id="rfc" class="dato-input dato-rfc" placeholder="AAAA000000XX0" maxlength="13" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRESUPUESTO -->
+    <section class="seccion">
+      <h2 class="seccion-titulo">PRESUPUESTO</h2>
+      <p class="nota-credito">Monto sujeto a buró de crédito</p>
+
+      <table class="tabla-presupuesto">
+        <thead>
+          <tr>
+            <th class="col-concepto">Concepto</th>
+            <th class="col-pct">%</th>
+            <th class="col-importe">Importe</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- Monto material -->
+          <tr class="fila-material">
+            <td class="concepto-label">MONTO EXCLUSIVO PARA MATERIAL</td>
+            <td class="pct-cell">—</td>
+            <td class="importe-cell">
+              <span class="signo">$</span>
+              <input type="number" id="monto-material" class="input-importe" placeholder="0.00" min="0" step="0.01" />
+            </td>
+          </tr>
+
+          <!-- Facturación -->
+          <tr>
+            <td class="concepto-label">FACTURACIÓN</td>
+            <td class="pct-cell">
+              <input type="number" id="pct-facturacion" class="input-pct" value="8" min="0" max="100" step="0.01" />
+              <span class="pct-signo">%</span>
+            </td>
+            <td class="importe-cell resultado">
+              <span class="signo">$</span>
+              <span id="imp-facturacion">0.00</span>
+            </td>
+          </tr>
+
+          <!-- Asesoramiento -->
+          <tr>
+            <td class="concepto-label">ASESORAMIENTO Y GESTIÓN DEL CRÉDITO</td>
+            <td class="pct-cell">
+              <input type="number" id="pct-asesoramiento" class="input-pct" value="8" min="0" max="100" step="0.01" />
+              <span class="pct-signo">%</span>
+            </td>
+            <td class="importe-cell resultado">
+              <span class="signo">$</span>
+              <span id="imp-asesoramiento">0.00</span>
+            </td>
+          </tr>
+
+          <!-- Honorarios -->
+          <tr>
+            <td class="concepto-label">HONORARIOS</td>
+            <td class="pct-cell">
+              <input type="number" id="pct-honorarios" class="input-pct" value="5" min="0" max="100" step="0.01" />
+              <span class="pct-signo">%</span>
+            </td>
+            <td class="importe-cell resultado">
+              <span class="signo">$</span>
+              <span id="imp-honorarios">0.00</span>
+            </td>
+          </tr>
+
+          <!-- Originación -->
+          <tr>
+            <td class="concepto-label">ORIGINACIÓN DE CRÉDITO</td>
+            <td class="pct-cell">—</td>
+            <td class="importe-cell">
+              <span class="signo">$</span>
+              <input type="number" id="originacion" class="input-importe input-originacion" value="3300" min="0" step="0.01" />
+            </td>
+          </tr>
+
+          <!-- Monto otorgado -->
+          <tr class="fila-otorgado">
+            <td class="concepto-label bold">MONTO OTORGADO A DERECHOHABIENTE</td>
+            <td class="pct-cell">—</td>
+            <td class="importe-cell resultado highlight">
+              <span class="signo">$</span>
+              <span id="monto-otorgado">0.00</span>
+            </td>
+          </tr>
+
+          <!-- Separador tasa -->
+          <tr class="fila-config">
+            <td colspan="3">
+              <div class="config-tasa">
+                <span class="config-label">Plazo:</span>
+                <input type="number" id="plazo" class="input-config" value="30" min="1" max="120" step="1" />
+                <span class="config-suffix">meses</span>
+                <span class="config-label ml">Tasa mensual:</span>
+                <input type="number" id="tasa-mensual" class="input-config" value="2.70" min="0" max="100" step="0.01" />
+                <span class="config-suffix">%</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Descuento mensual -->
+          <tr>
+            <td class="concepto-label">
+              DESCUENTO
+              <span class="plazo-label">(<span id="label-plazo">30</span> MESES)</span>
+            </td>
+            <td class="pct-cell">—</td>
+            <td class="importe-cell resultado">
+              <span class="signo">$</span>
+              <span id="descuento-mensual">0.00</span>
+            </td>
+          </tr>
+
+          <!-- Descuento semanal -->
+          <tr>
+            <td class="concepto-label">DESCUENTO (SEMANA)</td>
+            <td class="pct-cell">—</td>
+            <td class="importe-cell resultado">
+              <span class="signo">$</span>
+              <span id="descuento-semanal">0.00</span>
+            </td>
+          </tr>
+
+          <!-- Monto real a pagar -->
+          <tr class="fila-total">
+            <td class="concepto-label bold total-label">MONTO REAL A PAGAR</td>
+            <td class="pct-cell">—</td>
+            <td class="importe-cell resultado total-importe">
+              <span class="signo">$</span>
+              <span id="monto-real">0.00</span>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </section>
+
+    <!-- BENEFICIO PATRONAL -->
+    <div class="beneficio-patronal">
+      <div class="beneficio-icono">&#10003;</div>
+      <div class="beneficio-texto">
+        <strong>Beneficio de aportación patronal</strong>
+        <p>Las aportaciones bimestrales que realiza tu empleador ante el INFONAVIT se aplican directamente
+        al saldo del crédito, reduciendo el monto total a liquidar a lo largo de la vida del préstamo.</p>
+      </div>
+    </div>
+
+    <!-- ACCIONES -->
+    <div class="acciones">
+      <button class="btn-imprimir" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button class="btn-limpiar" onclick="limpiarFormulario()">Limpiar</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
